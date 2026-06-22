@@ -1,0 +1,68 @@
+# PREFIXES
+PREFIX pra: <https://example.org/pra/payments#>
+PREFIX prafn: <https://example.org/pra/payments/function/>
+PREFIX prad: <https://example.org/pra/payments/domain/>
+PREFIX pral: <https://example.org/pra/payments/layer/>
+PREFIX prap: <https://example.org/pra/payments/phase/>
+PREFIX pras: <https://example.org/pra/payments/scheme/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# 1. List all Order Management functions with phase, inputs, and outputs
+SELECT ?function ?label ?phaseLabel WHERE {
+  ?function a pra:PaymentJourneyFunction ;
+            pra:hasDomain prad:order-management ;
+            rdfs:label ?label ;
+            pra:hasPhase ?phase .
+  ?phase rdfs:label ?phaseLabel .
+}
+ORDER BY ?label;
+
+# 2. Show all supporting functions that Order validations depends on
+SELECT ?supportLabel ?note WHERE {
+  ?link a pra:FunctionDependency ;
+        pra:fromFunction prafn:order-validations ;
+        pra:toFunction ?support ;
+        pra:relationNote ?note .
+  ?support a pra:SupportingFunction ;
+           rdfs:label ?supportLabel .
+}
+ORDER BY ?supportLabel;
+
+# 3. List functions applicable to SDD B2B
+SELECT ?label WHERE {
+  ?f a pra:BusinessFunction ;
+     rdfs:label ?label ;
+     pra:appliesToSchemeType pras:sddb2b .
+}
+ORDER BY ?label;
+
+# 4. Find functions that produce a status artifact
+SELECT ?functionLabel ?artifactLabel WHERE {
+  ?f a pra:BusinessFunction ;
+     rdfs:label ?functionLabel ;
+     pra:producesInformationObject ?artifact .
+  ?artifact a pra:StatusInformation ;
+            rdfs:label ?artifactLabel .
+}
+ORDER BY ?functionLabel ?artifactLabel;
+
+# 5. CONSTRUCT the neighborhood of Payment Order Lifecycle control
+CONSTRUCT {
+  prafn:payment-order-lifecycle-control ?p ?o .
+  ?incoming ?ip prafn:payment-order-lifecycle-control .
+  ?link ?lp ?lo .
+}
+WHERE {
+  {
+    prafn:payment-order-lifecycle-control ?p ?o .
+  }
+  UNION
+  {
+    ?incoming ?ip prafn:payment-order-lifecycle-control .
+  }
+  UNION
+  {
+    ?link pra:fromFunction|pra:toFunction prafn:payment-order-lifecycle-control ;
+          ?lp ?lo .
+  }
+}

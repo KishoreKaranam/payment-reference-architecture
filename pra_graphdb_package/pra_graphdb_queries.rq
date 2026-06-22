@@ -1,0 +1,81 @@
+# Query 1: counts by class
+PREFIX pra: <https://data.example.com/def/pra#>
+SELECT ?class (COUNT(?s) AS ?count) WHERE {
+  VALUES ?class {
+    pra:MainJourneyDomain pra:SupportingDomain pra:BusinessFunction
+    pra:ApplicabilityAssessment pra:SupportLink pra:BusinessLayer
+    pra:PaymentScheme pra:BusinessRule pra:Activity pra:PurposeStatement
+    pra:EditorialNote
+  }
+  ?s a ?class .
+}
+GROUP BY ?class
+ORDER BY ?class
+
+# Query 2: main journey domains and functions
+PREFIX pra: <https://data.example.com/def/pra#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?domainLabel ?functionLabel WHERE {
+  ?d a pra:MainJourneyDomain ;
+     rdfs:label ?domainLabel ;
+     pra:hasFunction ?f .
+  ?f rdfs:label ?functionLabel .
+}
+ORDER BY ?domainLabel ?functionLabel
+
+# Query 3: supporting domains grouped by layer
+PREFIX pra: <https://data.example.com/def/pra#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?layerLabel ?domainLabel WHERE {
+  ?sd a pra:SupportingDomain ;
+      rdfs:label ?domainLabel ;
+      pra:hasLayer ?layer .
+  ?layer rdfs:label ?layerLabel .
+}
+ORDER BY ?layerLabel ?domainLabel
+
+# Query 4: supporting domains marked critical for a scheme
+PREFIX pra: <https://data.example.com/def/pra#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?supportingDomain ?scheme WHERE {
+  ?sd a pra:SupportingDomain ;
+      rdfs:label ?supportingDomain ;
+      pra:hasApplicabilityAssessment ?a .
+  ?a pra:forScheme ?schemeIri ;
+     pra:hasStatus pra:Critical .
+  ?schemeIri rdfs:label ?scheme .
+}
+ORDER BY ?supportingDomain ?scheme
+
+# Query 5: supporting domains that reinforce Settlement Confirmation
+PREFIX pra: <https://data.example.com/def/pra#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?supportingDomain WHERE {
+  ?sd a pra:SupportingDomain ;
+      rdfs:label ?supportingDomain ;
+      pra:supportsFunction ?f .
+  ?f rdfs:label "Settlement Confirmation" .
+}
+ORDER BY ?supportingDomain
+
+# Query 6: supporting domains that still have no support mapping
+PREFIX pra: <https://data.example.com/def/pra#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?supportingDomain WHERE {
+  ?sd a pra:SupportingDomain ;
+      rdfs:label ?supportingDomain .
+  FILTER NOT EXISTS { ?sd pra:hasSupportLink ?link }
+}
+ORDER BY ?supportingDomain
+
+# Query 7: editorial-note backlog extracted from the workbook
+PREFIX pra: <https://data.example.com/def/pra#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?label ?row ?text WHERE {
+  ?n a pra:EditorialNote ;
+     rdfs:label ?label ;
+     pra:sourceRow ?row ;
+     dcterms:description ?text .
+}
+ORDER BY ?row

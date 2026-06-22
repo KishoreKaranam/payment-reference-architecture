@@ -1,0 +1,325 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pra: <https://example.org/pra/payments#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/pra/payments> a owl:Ontology ;
+    dcterms:created "2026-04-15"^^xsd:date ;
+    dcterms:description "Source-derived ontology proposal generated from the PRA Functional Descriptions workbooks for Payment Journey and Supporting domains." ;
+    dcterms:source "PRA Functional descriptions Payments Journey.xlsx",
+        "PRA Functional descriptions Supporting domains.xlsx" ;
+    dcterms:title "Proposed PRA Payments Ontology" .
+
+pra:AccountInformation a owl:Class ;
+    rdfs:label "Account information" ;
+    rdfs:comment "Account-, balance-, reservation-, or posting-related information object." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:DecisionArtifact a owl:Class ;
+    rdfs:label "Decision artifact" ;
+    rdfs:comment "A validation, fraud, sanctions, consent, or match result/decision." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:DocumentArtifact a owl:Class ;
+    rdfs:label "Document artifact" ;
+    rdfs:comment "A document or formal evidence artifact." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:FinancialArtifact a owl:Class ;
+    rdfs:label "Financial artifact" ;
+    rdfs:comment "A fee, charge, liquidity, FX, ledger, or settlement-position artifact." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:FunctionDependency a owl:Class ;
+    rdfs:label "Function dependency" ;
+    rdfs:comment "A link stating that one function depends on another." ;
+    rdfs:subClassOf pra:FunctionLink .
+
+pra:FunctionProvision a owl:Class ;
+    rdfs:label "Function provision" ;
+    rdfs:comment "A link stating that one function provides something to another." ;
+    rdfs:subClassOf pra:FunctionLink .
+
+pra:Mandate a owl:Class ;
+    rdfs:label "Mandate" ;
+    rdfs:comment "A direct debit mandate or mandate-derived artifact." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:Notification a owl:Class ;
+    rdfs:label "Notification" ;
+    rdfs:comment "A customer, debtor, creditor, or system notification artifact." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:OperationalArtifact a owl:Class ;
+    rdfs:label "Operational artifact" ;
+    rdfs:comment "An orchestration, routing, workflow, metric, timing, or other operational artifact." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:PaymentInstruction a owl:Class ;
+    rdfs:label "Payment instruction" ;
+    rdfs:comment "A customer-originated instruction before formal order registration." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:PaymentOrder a owl:Class ;
+    rdfs:label "Payment order" ;
+    rdfs:comment "An authoritative internal payment order managed by the PSP." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:PaymentTransaction a owl:Class ;
+    rdfs:label "Payment transaction" ;
+    rdfs:comment "An executable or executed payment transaction derived from a released payment order." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:ReferenceData a owl:Class ;
+    rdfs:label "Reference data" ;
+    rdfs:comment "Reference data such as BICs, calendars, scheme rules, routing directories, and metadata." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:ReportArtifact a owl:Class ;
+    rdfs:label "Report artifact" ;
+    rdfs:comment "A report, statement, dashboard, KPI output, or compliance submission." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:SettlementInstruction a owl:Class ;
+    rdfs:label "Settlement instruction" ;
+    rdfs:comment "An instruction or request used for settlement execution." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:StatusInformation a owl:Class ;
+    rdfs:label "Status information" ;
+    rdfs:comment "Status views, status events, acknowledgements, or lifecycle state artifacts." ;
+    rdfs:subClassOf pra:InformationObject .
+
+pra:appliesToSchemeType a owl:ObjectProperty ;
+    rdfs:label "applies to scheme type" ;
+    rdfs:comment "Relates a function to the scheme types or scope qualifiers mentioned in the source." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:SchemeType .
+
+pra:confidenceScore a owl:DatatypeProperty ;
+    rdfs:label "confidence score" ;
+    rdfs:comment "Matching confidence used to normalize a referenced function name." ;
+    rdfs:domain pra:FunctionLink ;
+    rdfs:range xsd:decimal .
+
+pra:consumesInformationObject a owl:ObjectProperty ;
+    rdfs:label "consumes information object" ;
+    rdfs:comment "Relates a function to an input information object." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:InformationObject .
+
+pra:dependsOnJourneyFunction a owl:ObjectProperty ;
+    rdfs:label "depends on journey function" ;
+    rdfs:comment "Dependency from a function to a payment journey function." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:PaymentJourneyFunction ;
+    rdfs:subPropertyOf pra:dependsOnFunction .
+
+pra:dependsOnSupportingFunction a owl:ObjectProperty ;
+    rdfs:label "depends on supporting function" ;
+    rdfs:comment "Dependency from a function to a supporting function." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:SupportingFunction ;
+    rdfs:subPropertyOf pra:dependsOnFunction .
+
+pra:descriptionText a owl:DatatypeProperty ;
+    rdfs:label "description text" ;
+    rdfs:comment "Description statement from the source row." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range xsd:string .
+
+pra:fromFunction a owl:ObjectProperty ;
+    rdfs:label "from function" ;
+    rdfs:comment "Source function of a function link." ;
+    rdfs:domain pra:FunctionLink ;
+    rdfs:range pra:BusinessFunction .
+
+pra:governedByRule a owl:ObjectProperty ;
+    rdfs:label "governed by rule" ;
+    rdfs:comment "Relates a function to a business rule." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:BusinessRule .
+
+pra:hasActivity a owl:ObjectProperty ;
+    rdfs:label "has activity" ;
+    rdfs:comment "Relates a function to a key activity." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:Activity .
+
+pra:hasDomain a owl:ObjectProperty ;
+    rdfs:label "has domain" ;
+    rdfs:comment "Relates a payment journey function to its top-level journey domain." ;
+    rdfs:domain pra:PaymentJourneyFunction ;
+    rdfs:range pra:Domain .
+
+pra:hasLayer a owl:ObjectProperty ;
+    rdfs:label "has layer" ;
+    rdfs:comment "Relates a supporting function to its top-level supporting layer." ;
+    rdfs:domain pra:SupportingFunction ;
+    rdfs:range pra:SupportingLayer .
+
+pra:hasPhase a owl:ObjectProperty ;
+    rdfs:label "has phase" ;
+    rdfs:comment "Relates a payment journey function to its lifecycle phase." ;
+    rdfs:domain pra:PaymentJourneyFunction ;
+    rdfs:range pra:LifecyclePhase .
+
+pra:hasPostcondition a owl:ObjectProperty ;
+    rdfs:label "has postcondition" ;
+    rdfs:comment "Relates a function to a postcondition." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:Postcondition .
+
+pra:hasPrecondition a owl:ObjectProperty ;
+    rdfs:label "has precondition" ;
+    rdfs:comment "Relates a function to a precondition." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:Precondition .
+
+pra:normalizedName a owl:DatatypeProperty ;
+    rdfs:label "normalized name" ;
+    rdfs:comment "Proposed normalized/corrected name when the source uses a variant or misspelling." ;
+    rdfs:range xsd:string .
+
+pra:producesInformationObject a owl:ObjectProperty ;
+    rdfs:label "produces information object" ;
+    rdfs:comment "Relates a function to an output information object." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:InformationObject .
+
+pra:providesToJourneyFunction a owl:ObjectProperty ;
+    rdfs:label "provides to journey function" ;
+    rdfs:comment "Provision/output relation from a function to a payment journey function." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:PaymentJourneyFunction ;
+    rdfs:subPropertyOf pra:providesToFunction .
+
+pra:providesToSupportingFunction a owl:ObjectProperty ;
+    rdfs:label "provides to supporting function" ;
+    rdfs:comment "Provision/output relation from a function to a supporting function." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:SupportingFunction ;
+    rdfs:subPropertyOf pra:providesToFunction .
+
+pra:purposeText a owl:DatatypeProperty ;
+    rdfs:label "purpose text" ;
+    rdfs:comment "Purpose statement from the source row." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range xsd:string .
+
+pra:relationNote a owl:DatatypeProperty ;
+    rdfs:label "relation note" ;
+    rdfs:comment "Qualifying note from a function link." ;
+    rdfs:domain pra:FunctionLink ;
+    rdfs:range xsd:string .
+
+pra:schemeScopeNote a owl:DatatypeProperty ;
+    rdfs:label "scheme scope note" ;
+    rdfs:comment "Raw scheme applicability text from the source." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range xsd:string .
+
+pra:sourceColumn a owl:DatatypeProperty ;
+    rdfs:label "source column" ;
+    rdfs:comment "Worksheet column used for an extracted relationship." ;
+    rdfs:range xsd:string .
+
+pra:sourceFile a owl:DatatypeProperty ;
+    rdfs:label "source file" ;
+    rdfs:comment "File name of the source workbook entry." ;
+    rdfs:range xsd:string .
+
+pra:sourceRow a owl:DatatypeProperty ;
+    rdfs:label "source row" ;
+    rdfs:comment "1-based row number in the source worksheet." ;
+    rdfs:range xsd:integer .
+
+pra:sourceSheet a owl:DatatypeProperty ;
+    rdfs:label "source sheet" ;
+    rdfs:comment "Worksheet name of the source workbook entry." ;
+    rdfs:range xsd:string .
+
+pra:sourceText a owl:DatatypeProperty ;
+    rdfs:label "source text" ;
+    rdfs:comment "Original source text used for traceability." ;
+    rdfs:range xsd:string .
+
+pra:toFunction a owl:ObjectProperty ;
+    rdfs:label "to function" ;
+    rdfs:comment "Target function of a function link." ;
+    rdfs:domain pra:FunctionLink ;
+    rdfs:range pra:BusinessFunction .
+
+pra:Activity a owl:Class ;
+    rdfs:label "Activity" ;
+    rdfs:comment "A key activity listed in the source workbooks." .
+
+pra:BusinessRule a owl:Class ;
+    rdfs:label "Business rule" ;
+    rdfs:comment "A rule or constraint listed in the source workbooks." .
+
+pra:Domain a owl:Class ;
+    rdfs:label "Journey domain" ;
+    rdfs:comment "A top-level journey domain such as Payment Initiation, Order Management, Payment Processing, Clearing, or Settlement." .
+
+pra:LifecyclePhase a owl:Class ;
+    rdfs:label "Lifecycle phase" ;
+    rdfs:comment "A phase assigned to payment journey functions." .
+
+pra:Postcondition a owl:Class ;
+    rdfs:label "Postcondition" ;
+    rdfs:comment "A condition that should hold after a function executes." ;
+    rdfs:subClassOf pra:Condition .
+
+pra:Precondition a owl:Class ;
+    rdfs:label "Precondition" ;
+    rdfs:comment "A condition that must hold before a function executes." ;
+    rdfs:subClassOf pra:Condition .
+
+pra:SchemeType a owl:Class ;
+    rdfs:label "Scheme type" ;
+    rdfs:comment "A payment scheme or scheme scope qualifier used in the source workbooks." .
+
+pra:SupportingLayer a owl:Class ;
+    rdfs:label "Supporting layer" ;
+    rdfs:comment "A top-level supporting layer such as Risk, Fraud and Compliance or Inter PSP Interactions." .
+
+pra:Condition a owl:Class ;
+    rdfs:label "Condition" ;
+    rdfs:comment "A source-derived condition." .
+
+pra:dependsOnFunction a owl:ObjectProperty ;
+    rdfs:label "depends on function" ;
+    rdfs:comment "Generic dependency relation between two business functions." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:BusinessFunction .
+
+pra:providesToFunction a owl:ObjectProperty ;
+    rdfs:label "provides to function" ;
+    rdfs:comment "Generic provision/output relation between two business functions." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:BusinessFunction .
+
+pra:SupportingFunction a owl:Class ;
+    rdfs:label "Supporting function" ;
+    rdfs:comment "A function in the supporting domains workbook." ;
+    rdfs:subClassOf pra:BusinessFunction .
+
+pra:PaymentJourneyFunction a owl:Class ;
+    rdfs:label "Payment journey function" ;
+    rdfs:comment "A function in the end-to-end payment journey workbook." ;
+    rdfs:subClassOf pra:BusinessFunction .
+
+pra:FunctionLink a owl:Class ;
+    rdfs:label "Function link" ;
+    rdfs:comment "A traceable directed relationship between two functions extracted from a dependency column." .
+
+pra:InformationObject a owl:Class ;
+    rdfs:label "Information object" ;
+    rdfs:comment "A source-derived input, output, data artifact, message, event, or business object consumed or produced by a function." .
+
+pra:BusinessFunction a owl:Class ;
+    rdfs:label "Business function" ;
+    rdfs:comment "A capability or function described in the source workbooks." .
+

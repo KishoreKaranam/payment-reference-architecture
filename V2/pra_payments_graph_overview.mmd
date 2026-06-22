@@ -1,0 +1,50 @@
+flowchart LR
+  subgraph PI[Payment Initiation]
+    PIC[Payment Instruction Capture] --> PIV[Payment Instruction Validation]
+    PIV --> PRC[Review & Confirmation]
+    PRC --> PIS[Instruction Submission]
+    SRP[Status Reporting] --> PST[Payment Status Tracking]
+  end
+
+  subgraph OM[Order Management]
+    OR[Order registration] --> PTD[Payment Type Determination]
+    PTD --> OE[Order Enrichment]
+    OE --> RC[Reachability checks]
+    RC --> OV[Order validations]
+    OV --> FC[Fraud Check]
+    FC --> AH[Authorisation Handling]
+    AH --> OA[Order Approval]
+    OA --> POLC[Payment Order Lifecycle control]
+    POLC --> IPR[Internal Payments Routing]
+    POLC --> OS[Order Scheduling]
+    OR --> SRP
+    OV --> SRP
+    POLC --> SRP
+  end
+
+  PIS --> OR
+  IPR --> DPT
+
+  subgraph PP[Payment Processing]
+    DPT[Determination of process type] --> WO[Workflow Orchestration]
+    WO --> AR[Account Reservation]
+    AR --> CH[Charging]
+    WO --> PMF[Payment Message Formatting]
+    PMF --> PRE[Payment Routing Engine]
+  end
+
+  subgraph C[Clearing]
+    PRE --> IIPV[Incoming Instruction Processing & Validation]
+    IIPV --> CPN[Clearing Processing (Netting)]
+    CPN --> SP[Settlement Preparation]
+    SP --> OTP[Outgoing Transaction Processing]
+  end
+
+  subgraph S[Settlement]
+    OTP --> ISI[Incoming Settlement Instruction]
+    ISI --> SE[Settlement Execution]
+    SE --> SC[Settlement Confirmation]
+  end
+
+  SC --> SRP
+  SRP --> PST

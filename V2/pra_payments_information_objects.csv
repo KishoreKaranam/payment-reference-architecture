@@ -1,0 +1,260 @@
+label,class,alt_labels,usage_count
+Accepted Clearing Transactions,InformationObject,,2
+Account and ledger records,AccountInformation,,1
+Account Balances,AccountInformation,,1
+Account Identifier (IBAN),AccountInformation,,1
+Account Information,AccountInformation,,1
+Account Selection,AccountInformation,,1
+Account Status (active / blocked),StatusInformation,,1
+Account Switching Records,AccountInformation,,1
+ACK / NAK responses,StatusInformation,,2
+Action request context,InformationObject,,1
+Active Mandate Record,Mandate,,2
+Agreement artefacts,DocumentArtifact,,1
+"Agreement Rules (limits, currencies, permissions)",InformationObject,,1
+Alerts and Threshold Breach Notifications,Notification,,1
+AML alerts,OperationalArtifact,,1
+Analytical reports,ReportArtifact,,1
+Approved Payment Order,PaymentOrder,,3
+Archived data sets,InformationObject,,1
+Audit logs,InformationObject,,1
+Authentication result,DecisionArtifact,,1
+Authorisation confirmations,InformationObject,,1
+Authorisation Credentials / Mandate (for SDD),Mandate,,1
+Authorisation decision,DecisionArtifact,,1
+Authorised Payment Order,PaymentOrder,,2
+Authoritative payment data records,InformationObject,,1
+Balance Information (available / booked),AccountInformation,,1
+Batch Payment File,OperationalArtifact,,1
+Batch Processing Status,StatusInformation,,1
+Behavioural indicators,InformationObject,,1
+Beneficiary Data,InformationObject,,1
+Beneficiary Details,InformationObject,,1
+Bilateral fee agreements,FinancialArtifact,,1
+Billing statements,ReportArtifact,,1
+Breach alerts or risk escalation signals,OperationalArtifact,,1
+Business Events from Payment Processing Steps,StatusInformation,,1
+Calculated charge entries,FinancialArtifact,,1
+Cash Position Views,FinancialArtifact,,1
+Cash‑Flow Projections,InformationObject,,1
+Channel metadata,ReferenceData,Channel Metadata,3
+Charge Entries,FinancialArtifact,,1
+Charging and FX records,FinancialArtifact,,1
+Clearing Positions or Gross Transactions,FinancialArtifact,,1
+Clearing Scheme Rules,ReferenceData,,1
+Clearing volumes,InformationObject,,1
+Client product selection,InformationObject,,1
+Client profile and segment,InformationObject,,1
+Client profile data,InformationObject,,1
+Client statements,ReportArtifact,,2
+Commercial strategy inputs,InformationObject,,1
+Compliance submissions,ReportArtifact,,1
+Confirmed Payment Instruction,PaymentInstruction,,2
+Consent information,InformationObject,,1
+Consent Validation Result,DecisionArtifact,,1
+Constraint violation indicators,InformationObject,,1
+Converted payment amounts,InformationObject,,1
+Correspondent agreements,InformationObject,,1
+Correspondent configuration records,InformationObject,,1
+Counterparty and market‑infrastructure information,InformationObject,,1
+Credit Line Information,FinancialArtifact,,1
+Creditor Details,InformationObject,,1
+Currency and corridor definitions,InformationObject,,1
+Customer agreement references,InformationObject,,1
+Customer Agreement Rules,InformationObject,,1
+Customer behavioural profiles,InformationObject,,1
+Customer Communication,Notification,,1
+Customer Identifier,InformationObject,,1
+Customer Inquiry,InformationObject,,1
+Cut‑off Calendars,ReferenceData,,1
+Debtor and Creditor Information,InformationObject,,1
+Debtor Details,InformationObject,,1
+Delivered messages,InformationObject,,1
+Delivered Notification,Notification,,1
+Delivered SWIFT messages,InformationObject,,1
+Delivery Confirmation,InformationObject,,1
+Delivery Status,StatusInformation,,1
+Discrepancy reports,ReportArtifact,,1
+Dispute cases,InformationObject,,1
+Draft Payment Instruction,PaymentInstruction,,2
+Enriched party data,InformationObject,,1
+Enriched Payment Order,PaymentOrder,,3
+Error Information,InformationObject,,1
+Event Trigger,StatusInformation,,1
+Exception Indicators (unmatched items),DecisionArtifact,,1
+Executable Payment Transaction,PaymentTransaction,,1
+Executable Settlement Instructions,SettlementInstruction,,1
+Execution Context,OperationalArtifact,,1
+Expected Settlement position,FinancialArtifact,,1
+Failed Payment Transactions,PaymentTransaction,,1
+Fee and settlement outcomes,FinancialArtifact,,2
+Fee Configuration,FinancialArtifact,,1
+Financial statements,ReportArtifact,,1
+Formatted Payment Message,InformationObject,,1
+Fraud Assessment Result,DecisionArtifact,,1
+"Fraud decision (clear, flag)",DecisionArtifact,,1
+Fraud risk score,InformationObject,,1
+Funding actions,InformationObject,,1
+FX rate information,FinancialArtifact,,1
+FX Requirement Indicator,FinancialArtifact,,1
+FX transaction records,FinancialArtifact,,1
+Historical payment and transaction data,InformationObject,,1
+Hold or block instruction,InformationObject,,1
+Incoming or Outgoing Payment Transactions,PaymentTransaction,,1
+Incoming Payment Files,InformationObject,,1
+Incoming Payment Information,InformationObject,,1
+Incoming Payment Messages,InformationObject,,1
+Incoming Settlement Instructions,SettlementInstruction,,1
+Individual Payment Orders,PaymentOrder,,1
+Individual Payment Transactions,PaymentTransaction,,1
+Individual Registered Payment Orders,PaymentOrder,,1
+Initial Payment Status,StatusInformation,,1
+Integrity validation result,DecisionArtifact,,1
+Inter‑PSP billing statements,ReportArtifact,,1
+Inter‑PSP communication records,InformationObject,,1
+Investigation Outcome,InformationObject,Investigation outcome,2
+Invoice Data,InformationObject,,2
+Invoices,InformationObject,,1
+KPI dashboards,ReportArtifact,,1
+KYC review outcomes,InformationObject,,1
+Ledger Entries,FinancialArtifact,Ledger entries,2
+Liquidity and Limit Information,FinancialArtifact,,1
+Liquidity availability status,StatusInformation,,1
+Liquidity Forecasts,FinancialArtifact,Liquidity forecasts,2
+Liquidity Information,FinancialArtifact,,1
+Mandate Details,Mandate,,1
+Mandate documents,Mandate,,1
+Mandate Information,Mandate,,1
+Mandate Reference,Mandate,,1
+Mandate Status,Mandate,,1
+Match result,DecisionArtifact,,1
+Message Content,InformationObject,,1
+Monitoring reports,ReportArtifact,,1
+Net Clearing Positions per PSP,FinancialArtifact,,1
+Network configuration,InformationObject,,1
+Onboarding requests or intents,InformationObject,,1
+Operational Dashboards,ReportArtifact,,1
+"Operational Metrics (volumes, latencies, error rates)",OperationalArtifact,,1
+Operational Performance Indicators,InformationObject,,1
+Orchestrated Execution Steps,InformationObject,,1
+Orchestration State Updates (within Order Management),OperationalArtifact,,1
+Order Management Acknowledgement,StatusInformation,,1
+Payee account identifier,AccountInformation,,1
+Payee name,InformationObject,,1
+Payment amount,InformationObject,,1
+Payment Amount & Currency,InformationObject,,1
+Payment Batches,OperationalArtifact,,1
+Payment Identifier,InformationObject,,1
+Payment lifecycle state,InformationObject,,2
+Payment Order,PaymentOrder,,3
+Payment Order (raw),PaymentOrder,,2
+Payment order and transaction data,PaymentOrder,,1
+Payment order data,PaymentOrder,,1
+Payment Order Identifier,PaymentOrder,,1
+Payment Order Identifier (End‑to‑End ID),PaymentOrder,,1
+Payment Order with assigned Payment Type,PaymentOrder,,1
+Payment Orders,PaymentOrder,,1
+Payment Parameters,InformationObject,,1
+Payment service reports,ReportArtifact,,2
+Payment Status Events,StatusInformation,,1
+Payment Status Updates,StatusInformation,,1
+Payment Status View,StatusInformation,,1
+Payment Transaction,PaymentTransaction,,3
+Payment transaction data,PaymentTransaction,,1
+Payment Transaction Request,PaymentTransaction,,1
+Payment Transactions,PaymentTransaction,,1
+Planned Collection Details,InformationObject,,1
+Planned Payment Orders,PaymentOrder,,1
+Prepared Payment Order (raw),PaymentOrder,,1
+Pre‑Notification Message,Notification,,1
+Pricing and limit attributes,InformationObject,,1
+Processing Path Definition,OperationalArtifact,,1
+Processing State Updates,InformationObject,,1
+Processing Timing Decision,DecisionArtifact,,1
+Product and channel constraints,InformationObject,,1
+Product catalogue,InformationObject,,1
+Product configuration parameters,InformationObject,,1
+Product definitions,InformationObject,,1
+Product Identifier,InformationObject,,1
+Reachability Result (reachable / not reachable),DecisionArtifact,,1
+Receivable Status Updates,StatusInformation,,1
+Recipient Details,InformationObject,,1
+Reconciliation Records,InformationObject,,1
+Reconciliation status,StatusInformation,,1
+Reconciliation Updates,InformationObject,,1
+Redirected Payment Transactions,PaymentTransaction,,1
+Redirection Rules,InformationObject,,1
+"Reference Data (e.g. BIC, Name & Address)",ReferenceData,,1
+"Reference Data Sets (BICs, calendars, scheme rules)",ReferenceData,,1
+Registered Payment Order,PaymentOrder,,3
+Regulatory constraints,InformationObject,,1
+"Regulatory Context (e.g. PSD2, SEPA)",InformationObject,,1
+Rejected Instructions,InformationObject,,1
+Released Payment Order,PaymentOrder,,3
+Remittance Information,InformationObject,,1
+"Repaired, Rejected, or Escalated Transactions",InformationObject,,1
+Reservation / Posting Request,AccountInformation,,1
+Reservation Failure,AccountInformation,,1
+Reservation Result,DecisionArtifact,,1
+Reserved Funds,InformationObject,,1
+Retrieval references,InformationObject,,1
+Returned / Rejected / Refunded Transaction,InformationObject,,1
+Returned or Rejected Transactions (where applicable),InformationObject,,1
+Risk assessments,DecisionArtifact,,1
+Risk indicators,InformationObject,,1
+Risk indicators and limit thresholds,InformationObject,,1
+Routed Payment Message,InformationObject,,1
+Routed payment or settlement messages,InformationObject,,1
+Routed Payment Order,PaymentOrder,,1
+Routing parameters,OperationalArtifact,,1
+Routing tables,ReferenceData,,1
+R‑Transaction Message,PaymentTransaction,,1
+Sanctions lists,InformationObject,,1
+Sanctions Screening Result,DecisionArtifact,Sanctions screening result,2
+Scheduled Payment Order,PaymentOrder,,1
+Scheduling information,InformationObject,,1
+Scheduling Instructions,InformationObject,,1
+Scheme Calendars,ReferenceData,,1
+Scheme rulebooks,InformationObject,,1
+Scheme Rules,ReferenceData,,1
+Scheme‑compliant Payment Message,InformationObject,,1
+Selected Processing Path,OperationalArtifact,,1
+Settlement Acknowledgements,StatusInformation,,1
+Settlement calendars,ReferenceData,,1
+Settlement Confirmation Status,StatusInformation,,1
+Settlement execution data,InformationObject,,1
+Settlement execution records,InformationObject,,1
+Settlement Execution Requests,SettlementInstruction,,1
+Settlement Instructions,SettlementInstruction,,2
+Settlement Messages sent to PSPs,InformationObject,,1
+Settlement positions,FinancialArtifact,,1
+Settlement positions and exposure data,FinancialArtifact,,1
+Settlement Status,StatusInformation,,1
+Source and target currencies,InformationObject,,1
+Status & Exception Context,StatusInformation,,1
+Status and outcome indicators,StatusInformation,,1
+Status change events,StatusInformation,,1
+Status Events from downstream domains,StatusInformation,,2
+Status Notifications (where applicable),Notification,,1
+Stored and indexed documents,DocumentArtifact,,1
+Submission Confirmation,ReportArtifact,,1
+SWIFT‑formatted messages,InformationObject,,1
+Switch Notifications,Notification,,1
+Trackable Payment Reference,InformationObject,,1
+Transaction references,InformationObject,,1
+Triggered Downstream Actions,InformationObject,,1
+Unique Payment Order Identifier,PaymentOrder,,1
+Updated Credit Balance,AccountInformation,,1
+Updated exposure and limit status,StatusInformation,,1
+Updated or Cancelled Payment Order,PaymentOrder,,1
+Updated risk profile,InformationObject,,1
+User / PSU context,InformationObject,,1
+User context,InformationObject,,1
+User credentials,InformationObject,,1
+User Input,InformationObject,,1
+Validated Payment Instruction,PaymentInstruction,,2
+Validated Payment Order,PaymentOrder,,3
+Validated Reference Data Access,ReferenceData,,1
+Validation Errors (if any),DecisionArtifact,,1
+Validation Errors / Notifications,Notification,,1
+Value Date,InformationObject,,1

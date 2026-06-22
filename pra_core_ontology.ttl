@@ -1,0 +1,276 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pra: <https://example.org/pra#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/pra> a owl:Ontology ;
+    rdfs:label "Payments Reference Architecture Ontology" ;
+    dcterms:created "2026-03-19"^^xsd:date ;
+    dcterms:description "Draft ontology for a Payments Reference Architecture (PRA), derived from the supporting-domains workbook and the product-development presentation. The ontology models main journey domains, supporting domains, business functions, activities, rules, scheme applicability, and support relationships." ;
+    owl:versionInfo "0.1-draft" .
+
+pra:Applicable a pra:ApplicabilityStatus ;
+    rdfs:label "Applicable" ;
+    rdfs:comment "The assessed element applies to the scheme." .
+
+pra:Critical a pra:ApplicabilityStatus ;
+    rdfs:label "Critical" ;
+    rdfs:comment "The assessed element applies to the scheme and is marked critical." .
+
+pra:EditorialNote a owl:Class ;
+    rdfs:label "Editorial note" ;
+    rdfs:comment "A note or modelling backlog item extracted from the workbook that is not yet part of the canonical ontology population." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:NotApplicable a pra:ApplicabilityStatus ;
+    rdfs:label "Not applicable" ;
+    rdfs:comment "The assessed element does not apply to the scheme." .
+
+pra:applicableToScheme a owl:ObjectProperty ;
+    rdfs:label "applicable to scheme" ;
+    rdfs:comment "Convenience relation stating that an element applies to a scheme." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range pra:PaymentScheme .
+
+pra:assesses a owl:ObjectProperty ;
+    rdfs:label "assesses" ;
+    rdfs:comment "Links an applicability assessment to the assessed element." ;
+    rdfs:domain pra:ApplicabilityAssessment ;
+    rdfs:range pra:PRAElement .
+
+pra:dependsOn a owl:ObjectProperty ;
+    rdfs:label "depends on" ;
+    rdfs:comment "A generic dependency relation between PRA elements." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range pra:PRAElement .
+
+pra:forScheme a owl:ObjectProperty ;
+    rdfs:label "for scheme" ;
+    rdfs:comment "Links an applicability assessment to the relevant payment scheme." ;
+    rdfs:domain pra:ApplicabilityAssessment ;
+    rdfs:range pra:PaymentScheme .
+
+pra:fromSupportingDomain a owl:ObjectProperty ;
+    rdfs:label "from supporting domain" ;
+    rdfs:comment "The supporting domain from which the support link originates." ;
+    rdfs:domain pra:SupportLink ;
+    rdfs:range pra:SupportingDomain .
+
+pra:governedBy a owl:ObjectProperty ;
+    rdfs:label "governed by" ;
+    rdfs:comment "Links an element to one or more governing business rules." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range pra:BusinessRule .
+
+pra:hasActivity a owl:ObjectProperty ;
+    rdfs:label "has activity" ;
+    rdfs:comment "Links an element to one or more activities." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range pra:Activity .
+
+pra:hasApplicabilityAssessment a owl:ObjectProperty ;
+    rdfs:label "has applicability assessment" ;
+    rdfs:comment "Links an element to a payment-scheme applicability assessment." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range pra:ApplicabilityAssessment .
+
+pra:hasLayer a owl:ObjectProperty ;
+    rdfs:label "has layer" ;
+    rdfs:comment "Links a supporting domain to its business layer." ;
+    rdfs:domain pra:SupportingDomain ;
+    rdfs:range pra:BusinessLayer .
+
+pra:hasOverlay a owl:ObjectProperty ;
+    rdfs:label "has overlay" ;
+    rdfs:comment "Links an element to a client-specific overlay." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range pra:ClientOverlay .
+
+pra:hasPurposeStatement a owl:ObjectProperty ;
+    rdfs:label "has purpose statement" ;
+    rdfs:comment "Links an element to one or more purpose statements." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range pra:PurposeStatement .
+
+pra:hasStatus a owl:ObjectProperty ;
+    rdfs:label "has status" ;
+    rdfs:comment "Links an applicability assessment to its status." ;
+    rdfs:domain pra:ApplicabilityAssessment ;
+    rdfs:range pra:ApplicabilityStatus .
+
+pra:hasSupportLink a owl:ObjectProperty ;
+    rdfs:label "has support link" ;
+    rdfs:comment "Links a supporting domain to a support link instance." ;
+    rdfs:domain pra:SupportingDomain ;
+    rdfs:range pra:SupportLink .
+
+pra:inContext a owl:ObjectProperty ;
+    rdfs:label "in context" ;
+    rdfs:comment "Links an element to an operational context." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range pra:OperationalContext .
+
+pra:isFunctionOf a owl:ObjectProperty ;
+    rdfs:label "is function of" ;
+    rdfs:comment "Inverse of has function." ;
+    rdfs:domain pra:BusinessFunction ;
+    rdfs:range pra:Domain ;
+    owl:inverseOf pra:hasFunction .
+
+pra:modellingStatus a owl:DatatypeProperty ;
+    rdfs:label "modelling status" ;
+    rdfs:comment "Tag indicating whether an element is canonical, workbook-derived, or editorial-note." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range xsd:string .
+
+pra:notes a owl:DatatypeProperty ;
+    rdfs:label "notes" ;
+    rdfs:comment "Free-text modelling note." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range xsd:string .
+
+pra:rawFunctionText a owl:DatatypeProperty ;
+    rdfs:label "raw function text" ;
+    rdfs:comment "Raw function label extracted from the workbook support column." ;
+    rdfs:domain pra:SupportLink ;
+    rdfs:range xsd:string .
+
+pra:rawHeaderText a owl:DatatypeProperty ;
+    rdfs:label "raw header text" ;
+    rdfs:comment "Raw support-domain header text extracted from the workbook." ;
+    rdfs:domain pra:SupportLink ;
+    rdfs:range xsd:string .
+
+pra:referencesStandard a owl:ObjectProperty ;
+    rdfs:label "references standard" ;
+    rdfs:comment "Links an element to an external standard or ontology." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range pra:ExternalStandard .
+
+pra:sourceRow a owl:DatatypeProperty ;
+    rdfs:label "source row" ;
+    rdfs:comment "Workbook row number from which the element was derived." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range xsd:integer .
+
+pra:sourceSheet a owl:DatatypeProperty ;
+    rdfs:label "source sheet" ;
+    rdfs:comment "Workbook sheet name from which the element was derived." ;
+    rdfs:domain pra:PRAElement ;
+    rdfs:range xsd:string .
+
+pra:supportsDomain a owl:ObjectProperty ;
+    rdfs:label "supports domain" ;
+    rdfs:comment "Convenience relation from a supporting domain to a main journey domain." ;
+    rdfs:domain pra:SupportingDomain ;
+    rdfs:range pra:MainJourneyDomain .
+
+pra:supportsFunction a owl:ObjectProperty ;
+    rdfs:label "supports function" ;
+    rdfs:comment "Convenience relation from a supporting domain to a business function." ;
+    rdfs:domain pra:SupportingDomain ;
+    rdfs:range pra:BusinessFunction .
+
+pra:toBusinessFunction a owl:ObjectProperty ;
+    rdfs:label "to business function" ;
+    rdfs:comment "The business function supported by the support link." ;
+    rdfs:domain pra:SupportLink ;
+    rdfs:range pra:BusinessFunction .
+
+pra:toMainJourneyDomain a owl:ObjectProperty ;
+    rdfs:label "to main journey domain" ;
+    rdfs:comment "The main journey domain supported by the support link." ;
+    rdfs:domain pra:SupportLink ;
+    rdfs:range pra:MainJourneyDomain .
+
+pra:Activity a owl:Class ;
+    rdfs:label "Activity" ;
+    rdfs:comment "A key activity performed by a domain or function." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:BusinessLayer a owl:Class ;
+    rdfs:label "Business layer" ;
+    rdfs:comment "A grouping of supporting domains at a business architecture level." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:BusinessRule a owl:Class ;
+    rdfs:label "Business rule" ;
+    rdfs:comment "A rule, policy, or control that governs a domain or function." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:ClientOverlay a owl:Class ;
+    rdfs:label "Client overlay" ;
+    rdfs:comment "A client-specific overlay that extends the PRA core without contaminating the shared core knowledge base." ;
+    rdfs:subClassOf pra:KnowledgeAsset .
+
+pra:ExternalStandard a owl:Class ;
+    rdfs:label "External standard" ;
+    rdfs:comment "An external standard or ontology referenced by the PRA, such as ISO 20022, SWIFT, PSD2, or scheme rulebooks." ;
+    rdfs:subClassOf pra:KnowledgeAsset .
+
+pra:OperationalContext a owl:Class ;
+    rdfs:label "Operational context" ;
+    rdfs:comment "A contextual zone used by the PRA conceptual framework, such as Payment User, Channel, PSP, or Inter-PSP context." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:PurposeStatement a owl:Class ;
+    rdfs:label "Purpose statement" ;
+    rdfs:comment "A business-purpose statement attached to a domain or function." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:hasFunction a owl:ObjectProperty ;
+    rdfs:label "has function" ;
+    rdfs:comment "Links a domain to the business functions it contains." ;
+    rdfs:domain pra:Domain ;
+    rdfs:range pra:BusinessFunction .
+
+pra:KnowledgeAsset a owl:Class ;
+    rdfs:label "Knowledge asset" ;
+    rdfs:comment "A core or referenced asset in the PRA knowledge graph, such as a workbook, presentation, standard, or template." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:MainJourneyDomain a owl:Class ;
+    rdfs:label "Main journey domain" ;
+    rdfs:comment "A domain on the main payment journey, such as Order Management, Payment Processing, Clearing, or Settlement." ;
+    rdfs:subClassOf pra:Domain .
+
+pra:PaymentScheme a owl:Class ;
+    rdfs:label "Payment scheme" ;
+    rdfs:comment "A payment scheme, rail, or corridor to which an element may apply." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:ApplicabilityAssessment a owl:Class ;
+    rdfs:label "Applicability assessment" ;
+    rdfs:comment "Assessment of whether a domain or function applies to a payment scheme." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:ApplicabilityStatus a owl:Class ;
+    rdfs:label "Applicability status" ;
+    rdfs:comment "Status value for scheme applicability." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:BusinessFunction a owl:Class ;
+    rdfs:label "Business function" ;
+    rdfs:comment "A logical set of behaviours that needs to be performed to obtain a defined result." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:Domain a owl:Class ;
+    rdfs:label "Domain" ;
+    rdfs:comment "An architectural element that groups related business functions and is a candidate for loose coupling from other domains." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:SupportingDomain a owl:Class ;
+    rdfs:label "Supporting domain" ;
+    rdfs:comment "A domain that enables or reinforces the main payment journey domains." ;
+    rdfs:subClassOf pra:Domain .
+
+pra:SupportLink a owl:Class ;
+    rdfs:label "Support link" ;
+    rdfs:comment "A link indicating that a supporting domain supports a main journey domain and optionally a specific business function." ;
+    rdfs:subClassOf pra:PRAElement .
+
+pra:PRAElement a owl:Class ;
+    rdfs:label "PRA element" ;
+    rdfs:comment "Any architecture element in the Payments Reference Architecture." .
+

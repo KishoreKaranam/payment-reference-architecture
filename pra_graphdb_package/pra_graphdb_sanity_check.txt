@@ -1,0 +1,6 @@
+MainJourneyDomain=4
+SupportingDomain=29
+BusinessFunction=43
+ApplicabilityAssessment=96
+SupportLink=91
+ISSUES=0

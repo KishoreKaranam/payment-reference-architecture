@@ -1,0 +1,54 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pra: <https://example.org/pra/payments#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pra:BusinessFunctionShape a sh:NodeShape ;
+    rdfs:label "Business function shape" ;
+    sh:property [ sh:minCount 1 ;
+            sh:path rdfs:label ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path pra:descriptionText ],
+        [ sh:datatype xsd:integer ;
+            sh:minCount 1 ;
+            sh:path pra:sourceRow ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path pra:sourceFile ],
+        [ sh:datatype xsd:string ;
+            sh:minCount 1 ;
+            sh:path pra:sourceSheet ] ;
+    sh:targetClass pra:BusinessFunction .
+
+pra:InformationObjectShape a sh:NodeShape ;
+    rdfs:label "Information object shape" ;
+    sh:property [ sh:minCount 1 ;
+            sh:path rdfs:label ] ;
+    sh:targetClass pra:InformationObject .
+
+pra:PaymentJourneyFunctionShape a sh:NodeShape ;
+    rdfs:label "Payment journey function shape" ;
+    sh:property [ sh:class pra:Domain ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path pra:hasDomain ],
+        [ sh:class pra:LifecyclePhase ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path pra:hasPhase ] ;
+    sh:targetClass pra:PaymentJourneyFunction .
+
+pra:SupportingFunctionShape a sh:NodeShape ;
+    rdfs:label "Supporting function shape" ;
+    sh:property [ sh:class pra:SupportingLayer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path pra:hasLayer ] ;
+    sh:targetClass pra:SupportingFunction .
+
+<https://example.org/pra/payments/shapes> a owl:Ontology ;
+    dcterms:title "PRA Payments SHACL Shapes" .
+

@@ -1,0 +1,298 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pra: <https://data.example.com/def/pra#> .
+@prefix prash: <https://data.example.com/shapes/pra#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://data.example.com/shapes/pra> a owl:Ontology ;
+    rdfs:label "Payments Reference Architecture SHACL shapes" ;
+    dcterms:created "2026-03-19"^^xsd:date ;
+    dcterms:description "SHACL constraints for the Payments Reference Architecture ontology. Designed for GraphDB / RDF4J SHACL validation." ;
+    owl:imports <https://data.example.com/def/pra> .
+
+prash:PRAElementShape a sh:NodeShape ;
+    sh:targetClass pra:PRAElement ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every PRA element must have exactly one rdfs:label." ;
+    ] ;
+    sh:property [
+        sh:path pra:modellingStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "canonical" "workbook-derived" "editorial-note" ) ;
+        sh:message "Every PRA element must declare exactly one modelling status." ;
+    ] .
+
+prash:MainJourneyDomainShape a sh:NodeShape ;
+    sh:targetClass pra:MainJourneyDomain ;
+    sh:property [
+        sh:path dcterms:description ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Each main journey domain should have one description." ;
+    ] ;
+    sh:property [
+        sh:path pra:hasFunction ;
+        sh:minCount 1 ;
+        sh:class pra:BusinessFunction ;
+        sh:message "Each main journey domain must have at least one business function." ;
+    ] ;
+    sh:property [
+        sh:path pra:inContext ;
+        sh:minCount 1 ;
+        sh:class pra:OperationalContext ;
+        sh:message "Each main journey domain must be linked to at least one operational context." ;
+    ] ;
+    sh:property [
+        sh:path pra:modellingStatus ;
+        sh:hasValue "canonical" ;
+        sh:message "Main journey domains are expected to be canonical." ;
+    ] .
+
+prash:SupportingDomainShape a sh:NodeShape ;
+    sh:targetClass pra:SupportingDomain ;
+    sh:property [
+        sh:path pra:hasLayer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pra:BusinessLayer ;
+        sh:message "Each supporting domain must belong to exactly one business layer." ;
+    ] ;
+    sh:property [
+        sh:path dcterms:description ;
+        sh:maxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Supporting domains are recommended to have a single description." ;
+    ] ;
+    sh:property [
+        sh:path pra:hasPurposeStatement ;
+        sh:minCount 1 ;
+        sh:class pra:PurposeStatement ;
+        sh:severity sh:Warning ;
+        sh:message "Supporting domains should usually have at least one purpose statement." ;
+    ] ;
+    sh:property [
+        sh:path pra:hasActivity ;
+        sh:minCount 1 ;
+        sh:class pra:Activity ;
+        sh:severity sh:Warning ;
+        sh:message "Supporting domains should usually have at least one activity." ;
+    ] ;
+    sh:property [
+        sh:path pra:supportsDomain ;
+        sh:minCount 1 ;
+        sh:class pra:MainJourneyDomain ;
+        sh:severity sh:Warning ;
+        sh:message "Supporting domains should usually be mapped to one or more main journey domains." ;
+    ] .
+
+prash:BusinessFunctionShape a sh:NodeShape ;
+    sh:targetClass pra:BusinessFunction ;
+    sh:property [
+        sh:path pra:isFunctionOf ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pra:Domain ;
+        sh:message "Every business function must belong to exactly one domain." ;
+    ] ;
+    sh:sparql [
+        sh:message "A business function linked by pra:isFunctionOf must also be reachable from that domain via pra:hasFunction." ;
+        sh:select """
+            PREFIX pra: <https://data.example.com/def/pra#>
+            SELECT $this WHERE {
+              $this pra:isFunctionOf ?domain .
+              FILTER NOT EXISTS { ?domain pra:hasFunction $this }
+            }
+        """ ;
+    ] .
+
+prash:ApplicabilityAssessmentShape a sh:NodeShape ;
+    sh:targetClass pra:ApplicabilityAssessment ;
+    sh:property [
+        sh:path pra:assesses ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pra:PRAElement ;
+        sh:message "Each applicability assessment must assess exactly one PRA element." ;
+    ] ;
+    sh:property [
+        sh:path pra:forScheme ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pra:PaymentScheme ;
+        sh:message "Each applicability assessment must target exactly one payment scheme." ;
+    ] ;
+    sh:property [
+        sh:path pra:hasStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( pra:Applicable pra:NotApplicable pra:Critical ) ;
+        sh:message "Each applicability assessment must use one of the defined PRA status resources." ;
+    ] ;
+    sh:property [
+        sh:path pra:sourceRow ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:message "Workbook-derived assessments should retain their source row." ;
+    ] ;
+    sh:property [
+        sh:path pra:sourceSheet ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Workbook-derived assessments should retain their source sheet." ;
+    ] .
+
+prash:SupportLinkShape a sh:NodeShape ;
+    sh:targetClass pra:SupportLink ;
+    sh:property [
+        sh:path pra:fromSupportingDomain ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pra:SupportingDomain ;
+        sh:message "Each support link must point to exactly one supporting domain." ;
+    ] ;
+    sh:property [
+        sh:path pra:toMainJourneyDomain ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pra:MainJourneyDomain ;
+        sh:message "Each support link must point to exactly one main journey domain." ;
+    ] ;
+    sh:property [
+        sh:path pra:toBusinessFunction ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class pra:BusinessFunction ;
+        sh:message "Each support link must point to exactly one business function." ;
+    ] ;
+    sh:property [
+        sh:path pra:rawHeaderText ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Each support link must preserve the workbook header text." ;
+    ] ;
+    sh:property [
+        sh:path pra:rawFunctionText ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Each support link must preserve the workbook function text." ;
+    ] ;
+    sh:sparql [
+        sh:message "Support link convenience relations on the supporting domain must stay aligned with the support link node." ;
+        sh:select """
+            PREFIX pra: <https://data.example.com/def/pra#>
+            SELECT $this WHERE {
+              $this pra:fromSupportingDomain ?sd ;
+                    pra:toMainJourneyDomain ?md ;
+                    pra:toBusinessFunction ?bf .
+              FILTER (
+                NOT EXISTS { ?sd pra:hasSupportLink $this } ||
+                NOT EXISTS { ?sd pra:supportsDomain ?md } ||
+                NOT EXISTS { ?sd pra:supportsFunction ?bf }
+              )
+            }
+        """ ;
+    ] .
+
+prash:BusinessLayerShape a sh:NodeShape ;
+    sh:targetClass pra:BusinessLayer ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+prash:PaymentSchemeShape a sh:NodeShape ;
+    sh:targetClass pra:PaymentScheme ;
+    sh:property [
+        sh:path dcterms:description ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Each payment scheme should have a description." ;
+    ] .
+
+prash:BusinessRuleShape a sh:NodeShape ;
+    sh:targetClass pra:BusinessRule ;
+    sh:property [
+        sh:path dcterms:description ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Each business rule should have one description." ;
+    ] ;
+    sh:property [
+        sh:path pra:sourceRow ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:message "Workbook-derived business rules should keep their source row." ;
+    ] .
+
+prash:ActivityShape a sh:NodeShape ;
+    sh:targetClass pra:Activity ;
+    sh:property [
+        sh:path dcterms:description ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Each activity should have one description." ;
+    ] ;
+    sh:property [
+        sh:path pra:sourceRow ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:message "Workbook-derived activities should keep their source row." ;
+    ] .
+
+prash:PurposeStatementShape a sh:NodeShape ;
+    sh:targetClass pra:PurposeStatement ;
+    sh:property [
+        sh:path dcterms:description ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Each purpose statement should have one description." ;
+    ] ;
+    sh:property [
+        sh:path pra:sourceRow ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:message "Workbook-derived purpose statements should keep their source row." ;
+    ] .
+
+prash:EditorialNoteShape a sh:NodeShape ;
+    sh:targetClass pra:EditorialNote ;
+    sh:property [
+        sh:path dcterms:description ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Each editorial note should preserve its description." ;
+    ] ;
+    sh:property [
+        sh:path pra:sourceRow ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:message "Each editorial note should keep its source row." ;
+    ] ;
+    sh:property [
+        sh:path pra:sourceSheet ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Each editorial note should keep its source sheet." ;
+    ] ;
+    sh:property [
+        sh:path pra:modellingStatus ;
+        sh:hasValue "editorial-note" ;
+        sh:message "Editorial notes must use modellingStatus = editorial-note." ;
+    ] .
